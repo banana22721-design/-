@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Кибер-Касса</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="catalog-page">
+        <h1>Витрина товаров</h1>
+        <div class="container">
+            <div class="item"><img src="cola.jpg"><p>Кола</p><p>50 сом</p><button onclick="addToCart('Кола', 50)">Добавить</button></div>
+            <div class="item"><img src="snickers.jpg"><p>Сникерс</p><p>40 сом</p><button onclick="addToCart('Сникерс', 40)">Добавить</button></div>
+            <div class="item"><img src="lays.jpg"><p>Чипсы Lays</p><p>80 сом</p><button onclick="addToCart('Чипсы', 80)">Добавить</button></div>
+            <div class="item"><img src="monster.jpg"><p>Энергетик</p><p>120 сом</p><button onclick="addToCart('Энергетик', 120)">Добавить</button></div>
+            <div class="item"><img src="water.jpg"><p>Вода</p><p>30 сом</p><button onclick="addToCart('Вода', 30)">Добавить</button></div>
+            <div class="item"><img src="nuts.jpg"><p>Орешки</p><p>55 сом</p><button onclick="addToCart('Орешки', 55)">Добавить</button></div>
+            <div class="item"><img src="gum.jpg"><p>Жвачка</p><p>20 сом</p><button onclick="addToCart('Жвачка', 20)">Добавить</button></div>
+            <div class="item"><img src="cookie.jpg"><p>Печенье</p><p>65 сом</p><button onclick="addToCart('Печенье', 65)">Добавить</button></div>
+            <div class="item"><img src="croissant.jpg"><p>Круассан</p><p>90 сом</p><button onclick="addToCart('Круассан', 90)">Добавить</button></div>
+            <div class="item"><img src="juice.jpg"><p>Сок</p><p>70 сом</p><button onclick="addToCart('Сок', 70)">Добавить</button></div>
+        </div>
+        <br>
+        <div style="text-align: center;">
+            <button onclick="showCart()">Перейти в корзину</button>
+        </div>
+    </div>
+
+    <div id="cart-page">
+        <h1>Ваша корзина</h1>
+        <div id="cart"></div>
+        <h3>Итого: <span id="total">0</span> сом</h3>
+        <button onclick="payOrder()">ОПЛАТИТЬ</button>
+        <button onclick="showCatalog()">Назад</button>
+        <button onclick="clearCart()">Очистить</button>
+    </div>
+
+    <script>
+        let total = 0;
+        function addToCart(name, price) {
+            total += price;
+            document.getElementById('total').innerText = total;
+            document.getElementById('cart').innerHTML += `<p>${name} - ${price} сом</p>`;
+        }
+        function clearCart() {
+            total = 0;
+            document.getElementById('total').innerText = total;
+            document.getElementById('cart').innerHTML = '';
+        }
+        function payOrder() {
+            if(total > 0) {
+                alert('Оплата прошла успешно! Сумма: ' + total + ' сом.');
+                clearCart();
+                showCatalog();
+            } else {
+                alert('Корзина пуста!');
+            }
+        }
+        function showCart() {
+            document.getElementById('catalog-page').style.display = 'none';
+            document.getElementById('cart-page').style.display = 'block';
+        }
+        function showCatalog() {
+            document.getElementById('catalog-page').style.display = 'block';
+            document.getElementById('cart-page').style.display = 'none';
+        }
+    </script>
+</body>
+</html>

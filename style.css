@@ -1,0 +1,75 @@
+
+body {
+    background-image: url('https://images.unsplash.com/photo-1550684848-fac1c5b4e853?q=80&w=2070&auto=format&fit=crop');
+    background-size: cover;
+    background-attachment: fixed;
+    color: #00d2ff;
+    font-family: 'Courier New', monospace;
+    padding: 20px;
+    margin: 0;
+}
+
+h1, h2, h3 {
+    text-align: center;
+    color: #ffffff;
+    text-shadow: 0 0 10px #00d2ff, 0 0 20px #00d2ff;
+}
+
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+}
+
+.item {
+    background: rgba(18, 10, 31, 0.85);
+    border: 2px solid #bd00ff;
+    border-radius: 15px;
+    padding: 20px;
+    width: 160px;
+    text-align: center;
+    box-shadow: 0 0 15px #bd00ff;
+    color: white;
+}
+
+
+.item img {
+    width: 100px;
+    height: auto;
+    
+    filter: drop-shadow(0 0 8px #00d2ff) brightness(1.2);
+    margin-bottom: 10px;
+}
+
+button {
+    background: transparent;
+    border: 2px solid #ff00de;
+    color: #ff00de;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    text-transform: uppercase;
+    box-shadow: 0 0 10px #ff00de;
+    margin-top: 10px;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #ff00de;
+    color: white;
+    box-shadow: 0 0 20px #ff00de;
+}
+
+#cart-page {
+    display: none;
+    background: rgba(10, 5, 20, 0.9);
+    border: 2px solid #00d2ff;
+    padding: 20px;
+    border-radius: 15px;
+    width: 300px;
+    margin: 20px auto;
+    color: white;
+    text-align: center;
+}
